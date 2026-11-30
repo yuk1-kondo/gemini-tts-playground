@@ -146,6 +146,15 @@ A：いいですね、行きましょう。</textarea>
   <label for="rep-name">声の名前</label>
   <input id="rep-name" type="text" placeholder="例：ゆうき">
 
+  <div class="script-box">
+    <p class="script-label">読み上げ原稿（参照音声用）
+      <button type="button" class="mini-btn" id="rep-script-next">別の原稿にする</button>
+      <button type="button" class="mini-btn" id="rep-script-copy">コピー</button>
+    </p>
+    <p id="rep-script" class="script-text"></p>
+    <p class="hint">原稿は毎日変わります。録音するときは、朗読ではなく誰かに話しかける感じでどうぞ。</p>
+  </div>
+
   <label for="rep-source">参照音声（10〜30秒）</label>
   <input id="rep-source" type="file" accept="audio/*">
   <div class="rec-row">
