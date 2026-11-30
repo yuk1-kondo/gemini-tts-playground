@@ -894,26 +894,3 @@ element("lib-load").addEventListener("click", async () => {
     button.disabled = false;
   }
 });
-
-// --- 利用量 ----------------------------------------------------------------------
-
-async function loadUsage() {
-  const body = element("usage-body");
-  try {
-    const response = await fetch("/api/usage");
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
-    const format = (bucket) => {
-      const lines = [`${bucket.calls}回・${bucket.chars}文字`];
-      for (const [model, sub] of Object.entries(bucket.by_model || {})) {
-        lines.push(`　${model}：${sub.calls}回・${sub.chars}文字`);
-      }
-      return lines.join("\n");
-    };
-    body.textContent = `今日：${format(data.today)}\n累計：${format(data.total)}`;
-  } catch (error) {
-    body.textContent = `利用量を読めませんでした：${error.message}`;
-  }
-}
-element("usage-refresh").addEventListener("click", loadUsage);
-loadUsage();

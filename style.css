@@ -712,3 +712,11 @@ audio + p {
   flex: 1;
   margin-block-start: 0;
 }
+
+.site-footer {
+  text-align: center;
+  margin: 2.4rem auto 1.2rem;
+  font-size: 0.85rem;
+  color: #8a7a52;
+  letter-spacing: 0.05em;
+}

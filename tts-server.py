@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gemini TTS 読み上げデモ用の簡易サーバー。
+"""こえノート（Gemini TTS プレイグラウンド）用の簡易サーバー。
 
 - 静的ファイル（index.html など）を配信する
 - POST /api/tts {text, voice, model, style} を受けて Gemini TTS API を呼び、
@@ -8,13 +8,10 @@
 - POST /api/voices/design で声のデザイン（説明文から声を作成）
 - GET /api/voices で作成した声（replicated / prompted）の一覧
 - GET /api/library で拡張ボイスライブラリ（type=prebuilt の全件、キャッシュつき）
-- GET /api/usage でこのプレイグラウンド経由の利用量集計
 - API キーはこのフォルダの .env（GEMINI_API_KEY=...）か環境変数から読む。
   リクエストのたびに読み直すので、.env を作れば再起動なしで反映される。
-- 合成・声作成のたびに usage-log.jsonl へ1行追記する（利用量カウンター用）。
 """
 import base64
-import datetime
 import json
 import os
 import struct
@@ -26,8 +23,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOST = "generativelanguage.googleapis.com"
-USAGE_LOG = os.path.join(HERE, "usage-log.jsonl")
-_usage_lock = threading.Lock()
 _library_lock = threading.Lock()
 _library_cache = {"voices": None}
 
@@ -43,52 +38,6 @@ def read_api_key():
             if line.startswith("GEMINI_API_KEY="):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
     return ""
-
-
-def log_usage(kind: str, model: str, voice: str, chars: int):
-    """利用量カウンター用に1行追記する。失敗しても本処理は止めない。"""
-    entry = {
-        "ts": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "kind": kind,
-        "model": model or "",
-        "voice": voice or "",
-        "chars": int(chars or 0),
-    }
-    try:
-        with _usage_lock:
-            with open(USAGE_LOG, "a", encoding="utf-8") as handle:
-                handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    except Exception:
-        pass
-
-
-def usage_summary() -> dict:
-    today = datetime.date.today().isoformat()
-
-    def blank():
-        return {"calls": 0, "chars": 0, "by_model": {}}
-
-    total, todays = blank(), blank()
-    if os.path.exists(USAGE_LOG):
-        for line in open(USAGE_LOG, encoding="utf-8"):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                entry = json.loads(line)
-            except Exception:
-                continue
-            chars = int(entry.get("chars") or 0)
-            model = entry.get("model") or "(不明)"
-            for bucket, match in ((total, True), (todays, (entry.get("ts") or "").startswith(today))):
-                if not match:
-                    continue
-                bucket["calls"] += 1
-                bucket["chars"] += chars
-                sub = bucket["by_model"].setdefault(model, {"calls": 0, "chars": 0})
-                sub["calls"] += 1
-                sub["chars"] += chars
-    return {"today": todays, "total": total}
 
 
 def wav_header(data_len: int, rate: int = 24000) -> bytes:
@@ -132,7 +81,6 @@ def synthesize(text: str, voice: str, model: str, style: str) -> bytes:
     if not audio:
         raise RuntimeError("音声が返ってきませんでした: " + json.dumps(payload, ensure_ascii=False)[:300])
     data = base64.b64decode(audio[-1]["data"])
-    log_usage("tts", model, voice, len(text))
     # 3.8 は通常 RIFF ヘッダ付き WAV を返す。無い場合だけ PCM としてヘッダを付ける。
     if data[:4] == b"RIFF":
         return data
@@ -181,7 +129,6 @@ def create_replicated_voice(display_name: str, source_b64: str, consent_b64: str
             },
         },
     })
-    log_usage("voice_replicate", "gemini-3.8-flash-tts", display_name, 0)
     return result
 
 
@@ -196,7 +143,6 @@ def create_designed_voice(display_name: str, description: str) -> dict:
             "prompted": {"input": description},
         },
     })
-    log_usage("voice_design", "", display_name, len(description))
     return result
 
 
@@ -263,12 +209,6 @@ class Handler(SimpleHTTPRequestHandler):
                 query = urllib.parse.parse_qs(parsed.query)
                 lang = (query.get("lang") or [""])[0]
                 self.send_json(200, list_library(lang))
-            except Exception as error:
-                self.fail(error)
-            return
-        if parsed.path == "/api/usage":
-            try:
-                self.send_json(200, usage_summary())
             except Exception as error:
                 self.fail(error)
             return
