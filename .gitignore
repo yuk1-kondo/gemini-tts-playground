@@ -1,0 +1,5 @@
+.env
+usage-log.jsonl
+__pycache__/
+*.pyc
+*.bak-*

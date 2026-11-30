@@ -1,0 +1,714 @@
+:root {
+  color-scheme: light;
+  --paper: #fff8e6;
+  --page: #fffdf3;
+  --ink: #422d28;
+  --muted: #6d5044;
+  --edge: #88644e;
+  --yellow: #ffd93b;
+  --blue: #a9d9f6;
+  --green: #c7e69b;
+  --orange: #ffbd88;
+  --pink: #ffc3d3;
+  --focus: #225887;
+  --rule: #dbe7eb;
+  --ruled-paper: linear-gradient(transparent calc(100% - 1px), var(--rule) 0);
+  --crayon-grain:
+    repeating-linear-gradient(162deg, transparent 0 3px, #fffcf045 3.4px 4px, transparent 5px 10px, #fffcf037 11px 12.5px, transparent 13px 17px),
+    repeating-linear-gradient(8deg, transparent 0 6px, #823c2410 6.5px 7px, transparent 7.5px 11px);
+  --sketch-corners: 255px 19px 225px 15px / 15px 225px 18px 255px;
+  --sticker-corners: 15px 19px 11px 21px / 13px 10px 16px 11px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 92% 3rem, #ffdca480, transparent 19rem),
+    radial-gradient(ellipse at 4% 22rem, #fadae099, transparent 24rem),
+    radial-gradient(#c0926638 .65px, transparent .8px) 0 0 / .75rem .75rem,
+    var(--paper);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+main {
+  --margin-rule: 2.55rem;
+  position: relative;
+  max-inline-size: 54rem;
+  margin: clamp(.75rem, 3vw, 2.5rem) auto;
+  inline-size: calc(100% - 2rem);
+  padding: clamp(1.5rem, 4vw, 2.2rem) clamp(1rem, 5vw, 3rem) 3rem calc(var(--margin-rule) + 1.25rem);
+  overflow-wrap: anywhere;
+  border: 2px solid #aa8366;
+  border-width: 2px 3px 3px 2px;
+  border-radius: 16px 9px 19px 11px / 10px 18px 12px 15px;
+  background:
+    linear-gradient(90deg, transparent var(--margin-rule), #e8959b91 var(--margin-rule) calc(var(--margin-rule) + 1px), transparent calc(var(--margin-rule) + 1px)),
+    var(--ruled-paper) 0 0 / 100% 1.85rem,
+    var(--page);
+  box-shadow: 5px 6px 0 #e7d5b9, 7px 9px 0 #ac805b40;
+}
+
+/* Binder holes sit outside the usable page area. */
+main::before {
+  position: absolute;
+  inset: .7rem auto .7rem .35rem;
+  inline-size: calc(var(--margin-rule) - .7rem);
+  background:
+    radial-gradient(ellipse 4px 4.5px at 49% 1.2rem, #b28c6f 0 65%, #e6cbb0 80%, transparent 95%) 0 0 / 100% 4.35rem repeat-y;
+  content: "";
+  pointer-events: none;
+}
+
+p {
+  margin: 0 0 .9rem;
+}
+
+ul {
+  margin: .7rem 0 1rem;
+  padding-inline-start: 1.6rem;
+}
+
+li + li {
+  margin-block-start: .3rem;
+}
+
+li::marker {
+  color: #a8514f;
+}
+
+code {
+  color: #734232;
+  overflow-wrap: anywhere;
+}
+
+/* The illustrated cover label and the colored chapter headings. */
+h1 {
+  --cover-art: clamp(9.5rem, 25vw, 17rem);
+  position: relative;
+  margin: 0 0 1.45rem;
+  padding: .76em calc(var(--cover-art) + .15em) .92em .66em;
+  border: 2px solid #98703d;
+  border-width: 2px 3px 3px 2px;
+  border-radius: 24px 18px 26px 15px / 16px 29px 18px 23px;
+  background:
+    var(--crayon-grain),
+    linear-gradient(113deg, #ffe87a, #fff2b5 58%, #fff7dc);
+  box-shadow: 3px 4px 0 #e7ba5775;
+  font-size: clamp(1.85rem, 4.4vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.14;
+  word-break: keep-all;
+  rotate: -.45deg;
+}
+
+h1::after {
+  position: absolute;
+  inset: auto auto .48em .72em;
+  inline-size: min(5.2em, 47%);
+  block-size: .13em;
+  background: var(--crayon-grain), #e17985;
+  border-radius: 95% 9% 82% 13% / 43% 68% 35% 55%;
+  rotate: -1deg;
+  content: "";
+  pointer-events: none;
+}
+
+.doodle {
+  pointer-events: none;
+}
+
+.doodle--hero {
+  position: absolute;
+  inset: 50% .06em auto auto;
+  inline-size: var(--cover-art);
+  block-size: auto;
+  translate: 0 -50%;
+  rotate: 1deg;
+}
+
+h2,
+h3 {
+  --heading-color: var(--yellow);
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 0 .62rem;
+  padding: .18em .43em .2em;
+  border-radius: var(--sketch-corners);
+  background-image:
+    linear-gradient(177deg, transparent 52%, #fffbee88 54%, transparent 61%),
+    linear-gradient(181deg, transparent 45%, var(--heading-color) 47% 89%, transparent 92%);
+  font-weight: 800;
+  line-height: 1.45;
+  text-wrap: balance;
+  rotate: -.55deg;
+}
+
+h2 {
+  font-size: clamp(1.22rem, 3vw, 1.65rem);
+}
+
+h3 {
+  margin-block-start: 1.65rem;
+  font-size: clamp(1.07rem, 2.4vw, 1.22rem);
+}
+
+h2:has(.doodle--pink),
+h2:has(.doodle--blue) {
+  rotate: .55deg;
+}
+
+h2:has(.doodle--blue) { --heading-color: var(--blue); }
+h2:has(.doodle--pink),
+h3:has(.doodle--pink) { --heading-color: var(--pink); }
+h2:has(.doodle--green),
+h3:has(.doodle--green) { --heading-color: var(--green); }
+h2:has(.doodle--orange) { --heading-color: var(--orange); }
+
+.doodle--heading {
+  display: inline-block;
+  inline-size: 1.38em;
+  block-size: 1.38em;
+  margin-inline-end: .32em;
+  vertical-align: -.28em;
+  fill: var(--heading-color);
+  stroke: #754a34;
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: -7deg;
+}
+
+.doodle--blue,
+.doodle--yellow {
+  rotate: 8deg;
+}
+
+hr {
+  block-size: 8px;
+  margin: 2.45rem 0 1.3rem;
+  border: 0;
+  border-block-start: 3px dashed #a56e53;
+  border-block-end: 1px dashed #e5a495;
+  border-radius: 255px 22px 155px 19px / 7px 8px 3px 8px;
+  rotate: -.55deg;
+}
+
+hr:nth-of-type(even) {
+  rotate: .6deg;
+}
+
+/* Keep the writing and selection controls straight and easy to scan. */
+label {
+  display: block;
+  margin: 1.05rem 0 .35rem;
+  font-weight: 700;
+}
+
+#text + .hint {
+  text-align: end;
+}
+
+.hint {
+  margin: .36rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+#char-count {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+textarea,
+select,
+input[type="text"],
+input[type="file"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .55rem .8rem;
+  border: 2px solid var(--edge);
+  border-width: 2px 2px 3px 2px;
+  border-radius: var(--sticker-corners);
+  background-color: #fffef8;
+  box-shadow: 1px 2px 0 #b4865a30;
+  color: var(--ink);
+  font: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+textarea {
+  display: block;
+  min-block-size: 6.5rem;
+  padding: .65rem .85rem;
+  border-radius: 28px 12px 22px 17px / 11px 17px 10px 16px;
+  background-image: var(--ruled-paper);
+  background-position: 0 .7rem;
+  background-size: 100% 1.8rem;
+  line-height: 1.8rem;
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+}
+
+input[type="file"] {
+  padding: .16rem .48rem;
+  background-color: #fff5f5;
+}
+
+.row,
+.dict-row {
+  display: grid;
+  align-items: start;
+  gap: .65rem 1rem;
+}
+
+.row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.row select + input {
+  margin-block-start: .45rem;
+}
+
+.dict-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  margin-block-start: .55rem;
+}
+
+.chips,
+.tag-row,
+.rec-row,
+.ops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .48rem;
+}
+
+.chips,
+.tag-row,
+.rec-row {
+  margin-block-start: .6rem;
+}
+
+.tag-row .lbl,
+.rec-row span {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.check {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin: .42rem 0 .2rem;
+}
+
+.check input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  accent-color: #a45628;
+}
+
+/* Each control is a little crayon label with a warm, offset shadow. */
+button,
+.mini-btn,
+#download,
+#dlg-download,
+input[type="file"]::file-selector-button {
+  --fill: #fff0bd;
+  --tilt: -.5deg;
+  display: inline-block;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .43rem .86rem;
+  border: 2px solid #6b4936;
+  border-width: 2px 2px 3px 2px;
+  border-radius: var(--sticker-corners);
+  background: var(--crayon-grain), var(--fill);
+  box-shadow: var(--button-shadow, 2px 3px 0 #75422348);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button,
+.mini-btn,
+#download,
+#dlg-download {
+  rotate: var(--tilt);
+  transition: rotate 140ms ease, translate 140ms ease, box-shadow 140ms ease;
+}
+
+button:disabled {
+  opacity: .65;
+  box-shadow: none;
+  cursor: wait;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  a.mini-btn:hover,
+  #download:hover,
+  #dlg-download:hover {
+    rotate: .8deg;
+    translate: 0 -2px;
+    box-shadow: 3px 5px 0 #75422362;
+  }
+}
+
+button:not(:disabled):active,
+a.mini-btn:active,
+#download:active,
+#dlg-download:active {
+  translate: 1px 2px;
+  box-shadow: 0 1px 0 #75422348;
+}
+
+:where(button, a, input, select, textarea, audio):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+#run,
+#rep-run,
+.sub-btn {
+  --fill: var(--yellow);
+  min-block-size: 3rem;
+  margin-block-start: 1.1rem;
+  padding: .55rem 1.15rem;
+  border-radius: 20px 16px 19px 13px / 12px 18px 11px 17px;
+}
+
+#run {
+  --button-shadow: 3px 4px 0 #a1613459;
+  min-block-size: 3.25rem;
+  padding-inline: 1.65rem;
+  font-size: 1.125rem;
+}
+
+#dlg-run,
+#download,
+#dlg-download {
+  --fill: var(--blue);
+  --tilt: .45deg;
+}
+
+#rep-run,
+.rec-row button {
+  --fill: var(--pink);
+}
+
+#lib-load,
+#dict-add {
+  --fill: var(--green);
+}
+
+#hist-refresh,
+#usage-refresh {
+  --fill: var(--orange);
+}
+
+.mini-btn,
+.chip,
+.rec-row button,
+input[type="file"]::file-selector-button {
+  font-size: .875rem;
+}
+
+.chip {
+  --fill: #ffeaa2;
+}
+
+.chip:nth-child(even),
+.tag-row button:nth-of-type(even) {
+  --tilt: .6deg;
+}
+
+.chip:nth-child(4n + 2),
+#tag-pause {
+  --fill: var(--blue);
+}
+
+.chip:nth-child(4n + 3),
+#tag-sigh {
+  --fill: var(--pink);
+}
+
+.chip:nth-child(4n) {
+  --fill: var(--green);
+}
+
+input[type="file"]::file-selector-button {
+  --fill: #ffe2ea;
+  min-block-size: 2.35rem;
+  margin-inline-end: .6rem;
+}
+
+/* Dynamic content keeps the same frames when app.js fills it in. */
+audio {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block-start: .4rem;
+}
+
+audio + p {
+  margin-block: .45rem 0;
+}
+
+[role="status"],
+#usage-body {
+  margin-block: .65rem 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+[role="status"]:empty {
+  margin-block: 0;
+}
+
+.consent,
+[role="status"]:not(:empty),
+#rep-result,
+#des-result,
+#usage-body,
+.list-item,
+#rep-voices li {
+  padding: .55rem .8rem;
+  border: 1px dashed var(--edge);
+  border-radius: var(--sticker-corners);
+  background: #fffdf4;
+}
+
+.consent {
+  padding: .82rem .9rem;
+  border-inline-start: 4px solid #af644c;
+  background: #ffedc6;
+  font-weight: 700;
+}
+
+[role="status"]:not(:empty) {
+  border-inline-start: 3px solid #6289ad;
+  background: #eef7fc;
+}
+
+#rep-result,
+#des-result {
+  margin-block: .6rem;
+  border-inline-start: 3px solid #64864b;
+  background: #f2f9df;
+}
+
+#des-result p {
+  margin: 0;
+}
+
+#rep-apply,
+#des-apply,
+#rep-voices button {
+  --fill: var(--green);
+  margin: .15rem 0 .15rem .1rem;
+  font-size: .875rem;
+}
+
+#usage-body {
+  border-inline-start: 3px solid #af644c;
+  background: #fff0cf;
+}
+
+.list-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: .55rem;
+}
+
+.list-item > *,
+#rep-voices li > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.list-item .meta {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.list-item .ops {
+  gap: .4rem;
+}
+
+#rep-voices li {
+  padding: .45rem .65rem;
+}
+
+@media (max-width: 46rem) {
+  main {
+    --margin-rule: 1.7rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+}
+
+@media (max-width: 35rem) {
+  main {
+    --margin-rule: .85rem;
+    inline-size: calc(100% - 1rem);
+    padding: 1rem .85rem 2rem 1.45rem;
+    box-shadow: 3px 4px 0 #e7d5b9, 4px 6px 0 #ac805b40;
+  }
+
+  main::before {
+    inset-inline-start: .2rem;
+    inline-size: .5rem;
+    background-image: radial-gradient(circle 2.5px at center 1.2rem, #b28c6f 0 62%, #e6cbb0 80%, transparent 96%);
+  }
+
+  h1 {
+    --cover-art: clamp(5.1rem, 31vw, 10rem);
+    padding-inline-end: calc(var(--cover-art) - .24em);
+    font-size: clamp(1.42rem, 6vw, 2.15rem);
+  }
+
+  h2,
+  h3 {
+    background: none;
+    text-decoration: underline .23em var(--heading-color);
+    text-decoration-skip-ink: none;
+    text-underline-offset: .11em;
+  }
+
+  .dict-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #dict-add {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .tag-row .lbl {
+    flex-basis: 100%;
+  }
+
+  hr {
+    margin-block-start: 1.95rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .dict-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .mini-btn,
+  #download,
+  #dlg-download {
+    transition: none;
+  }
+
+  button:hover,
+  a.mini-btn:hover,
+  #download:hover,
+  #dlg-download:hover {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(button, a, input, select, textarea, audio):focus-visible {
+    outline-color: Highlight;
+  }
+
+  .doodle--heading {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
+
+/* --- 演出タグ（カテゴリ別ボタン） --- */
+
+.tag-area {
+  margin-block-start: .6rem;
+}
+
+.tag-area .lbl {
+  margin: 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.tag-groups {
+  display: grid;
+  gap: .45rem;
+  margin-block-start: .45rem;
+}
+
+.tag-group {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+}
+
+.tag-cat {
+  flex: none;
+  min-width: 3.4em;
+  margin-block-start: .62rem;
+  padding: .1em .3em;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--yellow);
+  border: 2px solid var(--edge);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  rotate: -1.2deg;
+}
+
+.tag-group .tag-row {
+  flex: 1;
+  margin-block-start: 0;
+}
