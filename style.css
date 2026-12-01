@@ -499,7 +499,6 @@ audio + p {
   margin-block: 0;
 }
 
-.consent,
 [role="status"]:not(:empty),
 #rep-result,
 #des-result,
@@ -513,10 +512,10 @@ audio + p {
 }
 
 .consent {
-  padding: .82rem .9rem;
-  border-inline-start: 4px solid #af644c;
-  background: #ffedc6;
-  font-weight: 700;
+  padding: .55rem .8rem;
+  border: 1px solid #e8e0c8;
+  border-radius: 8px;
+  background: #fffdf4;
 }
 
 [role="status"]:not(:empty) {
