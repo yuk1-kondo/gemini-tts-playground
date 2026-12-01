@@ -1,6 +1,6 @@
-# こえノート（Gemini TTS Playground）
+# コエノオト（Gemini TTS Playground）
 
-「こえノート」は、Gemini 3.8 TTS をブラウザから試せる、ローカル完結の音声生成ツールです。
+「コエノオト」は、Gemini 3.8 TTS をブラウザから試せる、ローカル完結の音声生成ツールです。
 サーバーは Python 標準ライブラリだけで動き、API キーは手元の `.env` から読みます。
 
 ## 機能

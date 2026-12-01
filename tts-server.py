@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""こえノート（Gemini TTS プレイグラウンド）用の簡易サーバー。
+"""コエノオト（Gemini TTS プレイグラウンド）用の簡易サーバー。
 
 - 静的ファイル（index.html など）を配信する
 - POST /api/tts {text, voice, model, style} を受けて Gemini TTS API を呼び、
