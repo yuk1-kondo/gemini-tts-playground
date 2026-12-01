@@ -44,190 +44,230 @@
     </g>
   </svg></h1>
 
-  <label for="text">読み上げるテキスト</label>
-  <textarea id="text" rows="6">こんにちは。これは Gemini の音声合成で読み上げています。声の種類や話し方を変えて、聞き比べてみてください。</textarea>
-  <p class="hint"><span id="char-count">0</span> 文字（約400字を超えると文ごとに自動分割して生成します）</p>
-  <div class="tag-area">
-    <p class="lbl">演出タグを挿入（カテゴリ別）：</p>
-    <div id="tag-groups" class="tag-groups"></div>
-    <p class="hint">タグは英語・半角のまま使うこと。全角括弧だと読み上げられてしまいます。</p>
-  </div>
+  <section aria-label="音声合成">
+    <label for="text">読み上げるテキスト</label>
+    <textarea id="text" rows="6">こんにちは。これは Gemini の音声合成で読み上げています。声の種類や話し方を変えて、聞き比べてみてください。</textarea>
+    <p class="hint"><span id="char-count">0</span> 文字（約400字を超えると文ごとに自動分割して生成します）</p>
+    <details class="tag-area">
+      <summary>演出タグを挿入（カテゴリ別）</summary>
+      <div id="tag-groups" class="tag-groups"></div>
+      <p class="hint">タグは英語・半角のまま使うこと。全角括弧だと読み上げられてしまいます。</p>
+    </details>
 
-  <div class="row">
-    <div>
-      <label for="voice">声（30種類）</label>
-      <select id="voice"></select>
+    <div class="row">
+      <div>
+        <label for="voice">声（30種類）</label>
+        <select id="voice"></select>
+      </div>
+      <div>
+        <label for="model">モデル</label>
+        <select id="model">
+          <option value="gemini-3.8-flash-tts" selected>Gemini 3.8 Flash TTS（高品質）</option>
+          <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS（軽量・高速）</option>
+        </select>
+      </div>
     </div>
-    <div>
-      <label for="model">モデル</label>
-      <select id="model">
-        <option value="gemini-3.8-flash-tts" selected>Gemini 3.8 Flash TTS（高品質）</option>
-        <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS（軽量・高速）</option>
-      </select>
-    </div>
-  </div>
 
-  <label for="voice-id">声IDを直接指定（任意・拡張ボイスライブラリ用）</label>
-  <input id="voice-id" type="text" placeholder="例：ja-jp-concierge-7（入力すると上の30種より優先）">
+    <label for="voice-id">声IDを直接指定（任意・拡張ボイスライブラリ用）</label>
+    <input id="voice-id" type="text" placeholder="例：ja-jp-concierge-7（入力すると上の30種より優先）">
 
-  <label for="style">話し方の指示（抑揚・感情はここで制御します）</label>
-  <input id="style" type="text" placeholder="例：落ち着いた低めの声で、ゆっくり">
-  <div class="chips" id="chips"></div>
+    <label for="style">話し方の指示（抑揚・感情はここで制御します）</label>
+    <input id="style" type="text" placeholder="例：落ち着いた低めの声で、ゆっくり">
+    <div class="chips" id="chips"></div>
 
-  <button id="run">▶ 読み上げる</button>
-  <p id="status" role="status"></p>
+    <button id="run" class="primary-btn">▶ 読み上げる</button>
+    <p id="status" role="status"></p>
 
-  <audio id="player" controls hidden></audio>
-  <p><a id="download" href="#" download="gemini-tts.wav" hidden>WAV をダウンロード</a></p>
+    <audio id="player" controls hidden></audio>
+    <p><a id="download" href="#" download="gemini-tts.wav" hidden>WAV をダウンロード</a></p>
+  </section>
 
-  <h3><svg class="doodle doodle--heading doodle--green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M20 12Q13 6 4 9l1 22q9-2 15 3 8-4 15-3l1-23q-8-2-16 4Z"/>
-    <path d="M20 12v21M8 15l6 1m-6 5 7 1m10-6 6-2m-6 8 7-2" fill="none"/>
-  </svg>読み辞書（誤読しやすい語の読みを指定）</h3>
-  <label class="check"><input type="checkbox" id="dict-enabled" checked> 読み辞書を使う（合成前に自動で置き換えます）</label>
-  <div id="dict-list"></div>
-  <div class="dict-row">
-    <input id="dict-from" type="text" placeholder="元の語（例：行灯）">
-    <input id="dict-to" type="text" placeholder="読み（例：あんどん）">
-    <button type="button" class="mini-btn" id="dict-add">追加</button>
-  </div>
-  <p class="hint">長い語から優先して置き換えます。通常読み上げ・対話モードの両方に効きます。</p>
+  <div class="chapters">
+    <details class="chapter">
+      <summary>
+        <h2 class="chapter-title-small"><svg class="doodle doodle--heading doodle--green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 12Q13 6 4 9l1 22q9-2 15 3 8-4 15-3l1-23q-8-2-16 4Z"/>
+          <path d="M20 12v21M8 15l6 1m-6 5 7 1m10-6 6-2m-6 8 7-2" fill="none"/>
+        </svg>読み辞書（誤読しやすい語の読みを指定）</h2>
+      </summary>
+      <div class="chapter-body">
+        <label class="check"><input type="checkbox" id="dict-enabled" checked> 読み辞書を使う（合成前に自動で置き換えます）</label>
+        <div id="dict-list"></div>
+        <div class="dict-row">
+          <input id="dict-from" type="text" placeholder="元の語（例：行灯）">
+          <input id="dict-to" type="text" placeholder="読み（例：あんどん）">
+          <button type="button" class="mini-btn" id="dict-add">追加</button>
+        </div>
+        <p class="hint">長い語から優先して置き換えます。通常読み上げ・対話モードの両方に効きます。</p>
+      </div>
+    </details>
 
-  <hr>
-
-  <h2><svg class="doodle doodle--heading doodle--blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M18 16q3-5 11-4 8 1 8 8 0 7-6 9l2 7-9-6q-8-1-8-7Z"/>
-    <path d="M3 13q1-9 12-9 11 0 12 8 1 9-12 10l-8 5 1-6q-6-2-5-8Z" fill="#fff9e8"/>
-    <path d="m9 13 1 0m5 0h1m5 0h1m3 10 5-2" fill="none"/>
-  </svg>対話モード（2人の掛け合い）</h2>
-  <p>台本の各行を「A：」「B：」で書き分けると、行ごとに話者A／話者Bの声で合成して1本の音声にします。行頭の記号がない行は、直前の話者の続きとして扱います。</p>
-  <div class="row">
-    <div>
-      <label for="dlg-voice-a">話者Aの声</label>
-      <select id="dlg-voice-a"></select>
-      <input id="dlg-id-a" type="text" placeholder="声ID（任意・入力すると左の声より優先）">
-    </div>
-    <div>
-      <label for="dlg-voice-b">話者Bの声</label>
-      <select id="dlg-voice-b"></select>
-      <input id="dlg-id-b" type="text" placeholder="声ID（任意・入力すると左の声より優先）">
-    </div>
-  </div>
-  <label for="dlg-text">台本</label>
-  <textarea id="dlg-text" rows="6">A：こんにちは、今日はいい天気ですね。
+    <details class="chapter">
+      <summary>
+        <h2><svg class="doodle doodle--heading doodle--blue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M18 16q3-5 11-4 8 1 8 8 0 7-6 9l2 7-9-6q-8-1-8-7Z"/>
+          <path d="M3 13q1-9 12-9 11 0 12 8 1 9-12 10l-8 5 1-6q-6-2-5-8Z" fill="#fff9e8"/>
+          <path d="m9 13 1 0m5 0h1m5 0h1m3 10 5-2" fill="none"/>
+        </svg>対話モード（2人の掛け合い）</h2>
+      </summary>
+      <div class="chapter-body">
+        <p>台本の各行を「A：」「B：」で書き分けると、行ごとに話者A／話者Bの声で合成して1本の音声にします。行頭の記号がない行は、直前の話者の続きとして扱います。</p>
+        <div class="row">
+          <div>
+            <label for="dlg-voice-a">話者Aの声</label>
+            <select id="dlg-voice-a"></select>
+            <input id="dlg-id-a" type="text" placeholder="声ID（任意・入力すると左の声より優先）">
+          </div>
+          <div>
+            <label for="dlg-voice-b">話者Bの声</label>
+            <select id="dlg-voice-b"></select>
+            <input id="dlg-id-b" type="text" placeholder="声ID（任意・入力すると左の声より優先）">
+          </div>
+        </div>
+        <label for="dlg-text">台本</label>
+        <textarea id="dlg-text" rows="6">A：こんにちは、今日はいい天気ですね。
 B：ほんとうに。散歩にでも行きましょうか。
 A：いいですね、行きましょう。</textarea>
-  <button class="sub-btn" id="dlg-run">▶ 対話を生成する</button>
-  <p id="dlg-status" role="status"></p>
-  <audio id="dlg-player" controls hidden></audio>
-  <p><a id="dlg-download" href="#" download="gemini-tts-dialogue.wav" hidden>WAV をダウンロード</a></p>
+        <button class="primary-btn" id="dlg-run">▶ 対話を生成する</button>
+        <p id="dlg-status" role="status"></p>
+        <audio id="dlg-player" controls hidden></audio>
+        <p><a id="dlg-download" href="#" download="gemini-tts-dialogue.wav" hidden>WAV をダウンロード</a></p>
+      </div>
+    </details>
 
-  <hr>
+    <details class="chapter">
+      <summary>
+        <h2><svg class="doodle doodle--heading doodle--orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M8 6q10-2 24 0l-1 28q-12 2-23-1Z"/>
+          <path d="m4 12 7-1m-7 9 7-1m-6 9 6-1m5-14 10-1m-10 7 8-1m-8 8 10-2" fill="none"/>
+        </svg>生成履歴</h2>
+      </summary>
+      <div class="chapter-body">
+        <p>生成した音声はこのブラウザ内（IndexedDB）に最大50件まで保存されます。古いものから自動で消えます。</p>
+        <button type="button" class="mini-btn" id="hist-refresh">一覧を更新</button>
+        <div id="hist-list"></div>
+      </div>
+    </details>
 
-  <h2><svg class="doodle doodle--heading doodle--orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M8 6q10-2 24 0l-1 28q-12 2-23-1Z"/>
-    <path d="m4 12 7-1m-7 9 7-1m-6 9 6-1m5-14 10-1m-10 7 8-1m-8 8 10-2" fill="none"/>
-  </svg>生成履歴</h2>
-  <p>生成した音声はこのブラウザ内（IndexedDB）に最大50件まで保存されます。古いものから自動で消えます。</p>
-  <button type="button" class="mini-btn" id="hist-refresh">一覧を更新</button>
-  <div id="hist-list"></div>
+    <details class="chapter">
+      <summary>
+        <h2><svg class="doodle doodle--heading doodle--pink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 12C9 0-1 12 7 21q5 6 13 12 9-8 13-13c9-12-5-20-13-8Z"/>
+          <path d="M10 15q0-4 5-5" stroke="#fff9e8" fill="none"/>
+        </svg>Voice Replication（自分の声を複製）</h2>
+      </summary>
+      <div class="chapter-body">
+        <p>参照音声と同意音声から複製の声を作ります。作成には有料 Tier（Tier 1 以上）のプロジェクトが必要です。</p>
 
-  <hr>
+        <div class="recording-task">
+          <h3 class="recording-title">1. 参照音声（10〜30秒）</h3>
+          <p class="hint">静かな場所で自然に話す本人の声を録音してください。内容は自由です（日本語可）。</p>
+          <div class="script-box">
+            <p class="script-label">読み上げ原稿（参照音声用）</p>
+            <p class="hint">原稿は毎日変わります。録音するときは、朗読ではなく誰かに話しかける感じでどうぞ。</p>
+            <div class="button-group">
+              <button type="button" class="mini-btn" id="rep-script-next">別の原稿にする</button>
+              <button type="button" class="mini-btn" id="rep-script-copy">コピー</button>
+            </div>
+            <p id="rep-script" class="script-text"></p>
+          </div>
+          <div class="rec-row">
+            <button type="button" class="primary-btn" id="rep-source-rec">● ブラウザで録音する</button>
+            <span id="rep-source-rec-state"></span>
+          </div>
+          <audio id="rep-source-preview" controls hidden></audio>
+          <label for="rep-source">または参照音声ファイルを選ぶ</label>
+          <input id="rep-source" type="file" accept="audio/*">
+        </div>
 
-  <h2><svg class="doodle doodle--heading doodle--pink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M20 12C9 0-1 12 7 21q5 6 13 12 9-8 13-13c9-12-5-20-13-8Z"/>
-    <path d="M10 15q0-4 5-5" stroke="#fff9e8" fill="none"/>
-  </svg>Voice Replication（自分の声を複製）</h2>
-  <p>同じ人の声で録った2つの音声から、複製の声（<code>voice_...</code> ID）を作ります。作成には有料Tier（Tier 1以上）のプロジェクトが必要です。</p>
-  <ul>
-    <li><strong>参照音声</strong>：10〜30秒。静かな場所で自然に話した声（内容は自由、日本語でOK）</li>
-    <li><strong>同意音声</strong>：下の同意文を、本人の声でそのまま読み上げた録音</li>
-  </ul>
-  <p class="consent">私はこの音声の所有者であり、Googleがこの音声を使用して音声合成モデルを作成することを承認します。</p>
-  <p class="hint">形式は問いません（ページ内で自動的に 24kHz モノラル WAV に変換します）。合成音声は検証で弾かれます。</p>
+        <div class="recording-task">
+          <h3 class="recording-title">2. 同意音声</h3>
+          <p class="hint">次の同意文を本人の声でそのまま読み上げてください。</p>
+          <p class="consent">私はこの音声の所有者であり、Googleがこの音声を使用して音声合成モデルを作成することを承認します。</p>
+          <div class="rec-row">
+            <button type="button" class="primary-btn" id="rep-consent-rec">● ブラウザで録音する</button>
+            <span id="rep-consent-rec-state"></span>
+          </div>
+          <audio id="rep-consent-preview" controls hidden></audio>
+          <label for="rep-consent">または同意音声ファイルを選ぶ</label>
+          <input id="rep-consent" type="file" accept="audio/*">
+        </div>
 
-  <label for="rep-name">声の名前</label>
-  <input id="rep-name" type="text" placeholder="例：ゆうき">
+        <p class="hint">音声ファイルは形式を問わず、ページ内で 24kHz モノラル WAV に変換します。合成音声は検証を通りません。</p>
 
-  <div class="script-box">
-    <p class="script-label">読み上げ原稿（参照音声用）
-      <button type="button" class="mini-btn" id="rep-script-next">別の原稿にする</button>
-      <button type="button" class="mini-btn" id="rep-script-copy">コピー</button>
-    </p>
-    <p id="rep-script" class="script-text"></p>
-    <p class="hint">原稿は毎日変わります。録音するときは、朗読ではなく誰かに話しかける感じでどうぞ。</p>
+        <label for="rep-name">声の名前</label>
+        <input id="rep-name" type="text" placeholder="例：ゆうき">
+        <button class="primary-btn" id="rep-run">複製を作成する</button>
+        <p id="rep-status" role="status"></p>
+        <p id="rep-result" hidden>作成できた声ID：<code id="rep-voice-id"></code>
+          <button id="rep-apply" type="button" class="mini-btn">この声IDを上の欄にセット</button></p>
+      </div>
+    </details>
+
+    <details class="chapter">
+      <summary>
+        <h2><svg class="doodle doodle--heading doodle--yellow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="m20 3 5 12 13 2-10 8 2 12-11-7-11 6 3-13L2 15l13-1Z"/>
+          <path d="m15 21 4-3m1 7 4-3" fill="none"/>
+        </svg>声のデザイン（説明文から声を作成）</h2>
+      </summary>
+      <div class="chapter-body">
+        <p>年齢・声質・話し方の説明文から、新しい声（<code>voice_...</code> ID）を作ります。作成時にサンプル音声も返ってきます。</p>
+        <label for="des-name">声の名前</label>
+        <input id="des-name" type="text" placeholder="例：落ち着いた先生">
+        <label for="des-desc">声の説明文</label>
+        <textarea id="des-desc" rows="3" placeholder="例：40代の女性。落ち着いて温かみのある声で、ゆっくりはっきり話す。日本語の先生のような話し方。"></textarea>
+        <button class="primary-btn" id="des-run">デザインした声を作成する</button>
+        <p id="des-status" role="status"></p>
+        <div id="des-result" hidden>
+          <p>作成できた声ID：<code id="des-voice-id"></code>
+            <button id="des-apply" type="button" class="mini-btn">この声IDを上の欄にセット</button></p>
+          <audio id="des-sample" controls></audio>
+        </div>
+      </div>
+    </details>
+
+    <details class="chapter">
+      <summary>
+        <h2 class="chapter-title-small"><svg class="doodle doodle--heading doodle--pink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M6 31q0-6 10-7l-1-16 17-4 1 22q-1 6-7 6-7 0-6-4 1-5 9-6l-1-10-9 2 1 15q-1 6-9 6-4 0-5-4Z"/>
+        </svg>作成した声（複製・デザイン）</h2>
+      </summary>
+      <div class="chapter-body">
+        <button id="rep-list" type="button" class="mini-btn">一覧を読み込む</button>
+        <ul id="rep-voices"></ul>
+      </div>
+    </details>
+
+    <details class="chapter">
+      <summary>
+        <h2><svg class="doodle doodle--heading doodle--green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M5 9q14-4 30 0l-1 20-8-1-5 6-7-6-9 1Z"/>
+          <path d="M10 19q2-5 5 0t5-1q3-6 6 0t4-1" fill="none"/>
+        </svg>拡張ボイスライブラリ</h2>
+      </summary>
+      <div class="chapter-body">
+        <p>Google 提供のプリビルド音声の一覧です（初回は全件取得に少し時間がかかります）。クリックすると上の「声ID」欄にセットされます。</p>
+        <div class="row">
+          <div>
+            <label for="lib-lang">言語</label>
+            <select id="lib-lang">
+              <option value="ja" selected>日本語（ja）</option>
+              <option value="en">英語（en）</option>
+              <option value="">すべて</option>
+            </select>
+          </div>
+          <div>
+            <label for="lib-search">キーワード検索</label>
+            <input id="lib-search" type="text" placeholder="例：Osaka、female、Advisor">
+          </div>
+        </div>
+        <button class="mini-btn" id="lib-load" type="button">ライブラリを読み込む</button>
+        <p id="lib-status" role="status"></p>
+        <div id="lib-list"></div>
+      </div>
+    </details>
   </div>
-
-  <label for="rep-source">参照音声（10〜30秒）</label>
-  <input id="rep-source" type="file" accept="audio/*">
-  <div class="rec-row">
-    <button type="button" id="rep-source-rec">● ブラウザで録音する</button>
-    <span id="rep-source-rec-state"></span>
-  </div>
-  <audio id="rep-source-preview" controls hidden></audio>
-
-  <label for="rep-consent">同意音声</label>
-  <input id="rep-consent" type="file" accept="audio/*">
-  <div class="rec-row">
-    <button type="button" id="rep-consent-rec">● ブラウザで録音する</button>
-    <span id="rep-consent-rec-state"></span>
-  </div>
-  <audio id="rep-consent-preview" controls hidden></audio>
-
-  <button id="rep-run">複製を作成する</button>
-  <p id="rep-status" role="status"></p>
-  <p id="rep-result" hidden>作成できた声ID：<code id="rep-voice-id"></code>
-    <button id="rep-apply" type="button">この声IDを上の欄にセット</button></p>
-
-  <hr>
-
-  <h2><svg class="doodle doodle--heading doodle--yellow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="m20 3 5 12 13 2-10 8 2 12-11-7-11 6 3-13L2 15l13-1Z"/>
-    <path d="m15 21 4-3m1 7 4-3" fill="none"/>
-  </svg>声のデザイン（説明文から声を作成）</h2>
-  <p>年齢・声質・話し方の説明文から、新しい声（<code>voice_...</code> ID）を作ります。作成時にサンプル音声も返ってきます。</p>
-  <label for="des-name">声の名前</label>
-  <input id="des-name" type="text" placeholder="例：落ち着いた先生">
-  <label for="des-desc">声の説明文</label>
-  <textarea id="des-desc" rows="3" placeholder="例：40代の女性。落ち着いて温かみのある声で、ゆっくりはっきり話す。日本語の先生のような話し方。"></textarea>
-  <button class="sub-btn" id="des-run">デザインした声を作成する</button>
-  <p id="des-status" role="status"></p>
-  <div id="des-result" hidden>
-    <p>作成できた声ID：<code id="des-voice-id"></code>
-      <button id="des-apply" type="button">この声IDを上の欄にセット</button></p>
-    <audio id="des-sample" controls></audio>
-  </div>
-
-  <h3><svg class="doodle doodle--heading doodle--pink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M6 31q0-6 10-7l-1-16 17-4 1 22q-1 6-7 6-7 0-6-4 1-5 9-6l-1-10-9 2 1 15q-1 6-9 6-4 0-5-4Z"/>
-  </svg>作成した声（複製・デザイン）</h3>
-  <button id="rep-list" type="button">一覧を読み込む</button>
-  <ul id="rep-voices"></ul>
-
-  <hr>
-
-  <h2><svg class="doodle doodle--heading doodle--green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-    <path d="M5 9q14-4 30 0l-1 20-8-1-5 6-7-6-9 1Z"/>
-    <path d="M10 19q2-5 5 0t5-1q3-6 6 0t4-1" fill="none"/>
-  </svg>拡張ボイスライブラリ</h2>
-  <p>Google 提供のプリビルド音声の一覧です（初回は全件取得に少し時間がかかります）。クリックすると上の「声ID」欄にセットされます。</p>
-  <div class="row">
-    <div>
-      <label for="lib-lang">言語</label>
-      <select id="lib-lang">
-        <option value="ja" selected>日本語（ja）</option>
-        <option value="en">英語（en）</option>
-        <option value="">すべて</option>
-      </select>
-    </div>
-    <div>
-      <label for="lib-search">キーワード検索</label>
-      <input id="lib-search" type="text" placeholder="例：Osaka、female、Advisor">
-    </div>
-  </div>
-  <button class="sub-btn" id="lib-load">ライブラリを読み込む</button>
-  <p id="lib-status" role="status"></p>
-  <div id="lib-list"></div>
 
 </main>
 <footer class="site-footer">コエノオト@Developed by YUKI_KONDO</footer>
